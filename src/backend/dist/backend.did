@@ -1,0 +1,98 @@
+type StudentProfile = 
+ record {
+   className: text;
+   contactEmail: text;
+   contactPhone: text;
+   id: nat;
+   name: text;
+   rollNumber: text;
+   section: text;
+ };
+type FeesSummary = 
+ record {
+   paidAmount: float64;
+   pendingAmount: float64;
+   totalAmount: float64;
+ };
+type FeeStatus = 
+ variant {
+   Overdue;
+   Paid;
+   Pending;
+ };
+type FeeInstallment = 
+ record {
+   amount: float64;
+   dueDate: text;
+   id: nat;
+   name: text;
+   paidDate: opt text;
+   status: FeeStatus;
+ };
+type ExamSummary = 
+ record {
+   gpa: float64;
+   passedExams: nat;
+   totalExams: nat;
+ };
+type ExamResult = 
+ record {
+   date: text;
+   examName: text;
+   grade: text;
+   id: nat;
+   marksObtained: nat;
+   passingMarks: nat;
+   remarks: text;
+   subject: text;
+   term: text;
+   totalMarks: nat;
+ };
+type AttendanceSummary = 
+ record {
+   absent: nat;
+   leave: nat;
+   percentage: float64;
+   present: nat;
+   totalDays: nat;
+ };
+type AttendanceStatus = 
+ variant {
+   Absent;
+   Leave;
+   Present;
+ };
+type AttendanceRecord = 
+ record {
+   date: text;
+   dayOfWeek: text;
+   status: AttendanceStatus;
+   subject: text;
+ };
+type AssignmentStatus = 
+ variant {
+   Pending;
+   Submitted;
+ };
+type Assignment = 
+ record {
+   description: text;
+   dueDate: text;
+   id: nat;
+   instructions: text;
+   status: AssignmentStatus;
+   subject: text;
+   title: text;
+ };
+service : {
+  getAssignmentById: (id: nat) -> (opt Assignment) query;
+  getAssignments: () -> (vec Assignment) query;
+  getAttendance: () -> (vec AttendanceRecord) query;
+  getAttendanceSummary: () -> (AttendanceSummary) query;
+  getExamResultById: (id: nat) -> (opt ExamResult) query;
+  getExamResults: () -> (vec ExamResult) query;
+  getExamSummary: () -> (ExamSummary) query;
+  getFees: () -> (vec FeeInstallment) query;
+  getFeesSummary: () -> (FeesSummary) query;
+  getStudentProfile: () -> (StudentProfile) query;
+}

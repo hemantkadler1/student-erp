@@ -1,0 +1,71 @@
+// Version: 1.0.0
+type AssignmentStatus__464406424 = {#Pending; #Submitted};
+type Assignment__982879838 =
+  {
+    description : Text;
+    dueDate : Text;
+    id : Nat;
+    instructions : Text;
+    status : AssignmentStatus__464406424;
+    subject : Text;
+    title : Text
+  };
+type AttendanceRecord__699091857 =
+  {
+    date : Text;
+    dayOfWeek : Text;
+    status : AttendanceStatus__1021638340;
+    subject : Text
+  };
+type AttendanceStatus__1021638340 = {#Absent; #Leave; #Present};
+type ExamResult__746692056 =
+  {
+    date : Text;
+    examName : Text;
+    grade : Text;
+    id : Nat;
+    marksObtained : Nat;
+    passingMarks : Nat;
+    remarks : Text;
+    subject : Text;
+    term : Text;
+    totalMarks : Nat
+  };
+type FeeInstallment__423083773 =
+  {
+    amount : Float;
+    dueDate : Text;
+    id : Nat;
+    name : Text;
+    paidDate : ?Text;
+    status : FeeStatus__1058318181
+  };
+type FeeStatus__1058318181 = {#Overdue; #Paid; #Pending};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+actor {
+  stable assignments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Assignment__982879838]];
+      var elementIndex : Nat__490723111
+    };
+  stable attendanceRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AttendanceRecord__699091857]];
+      var elementIndex : Nat__490723111
+    };
+  stable examResults :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExamResult__746692056]];
+      var elementIndex : Nat__490723111
+    };
+  stable feeInstallments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FeeInstallment__423083773]];
+      var elementIndex : Nat__490723111
+    }
+};

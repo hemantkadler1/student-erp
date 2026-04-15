@@ -1,0 +1,23 @@
+{
+  "overview": "A mobile-friendly Student ERP web app for students to track attendance, fees, assignments, and exam results — all in one place with secure Internet Identity login.",
+  "features": [
+    "Internet Identity secure login",
+    "Dashboard with attendance, fees, and assignment summaries",
+    "Monthly attendance tracking with status filters",
+    "Fee installment tracking with payment status",
+    "Assignment list with subject, due date, and submission status",
+    "Exam results with grades and subject-wise performance",
+    "Responsive mobile-first design with indigo/emerald/amber color palette"
+  ],
+  "category": "productivity",
+  "tags": [
+    "student",
+    "erp",
+    "education",
+    "attendance",
+    "fees",
+    "assignments",
+    "exam-results"
+  ],
+  "last_updated": "2026-04-15T18:11:51.098Z"
+}
